@@ -1,7 +1,6 @@
 parameters:
     intaro_pinba.script_name_configure.class: Intaro\PinbaBundle\EventListener\ScriptNameConfigureListener
     intaro_pinba.stopwatch.class: Intaro\PinbaBundle\Stopwatch\Stopwatch
-    intaro_pinba.templating.engine.twig.class: Intaro\PinbaBundle\Twig\TimedTwigEngine
     intaro_pinba.dbal.logger.class: Intaro\PinbaBundle\Logger\DbalLogger
 
 services:
@@ -16,14 +15,10 @@ services:
         class: "%intaro_pinba.stopwatch.class%"
         public: true
 
-    templating.engine.twig:
-        class: "%intaro_pinba.templating.engine.twig.class%"
-        public: false
-        arguments:
-            - "@twig"
-            - "@templating.name_parser"
-            - "@templating.locator"
-            - "@intaro_pinba.stopwatch"
+    intaro_pinba.twig.timing_extension:
+        class: Intaro\PinbaBundle\Twig\TimingExtension
+        arguments: ["@intaro_pinba.stopwatch"]
+        tags: [twig.extension]
 
     doctrine.dbal.logger:
         class: "%intaro_pinba.dbal.logger.class%"

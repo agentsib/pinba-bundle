@@ -14,7 +14,9 @@ Also PinbaBundle changes pinba `script_name` variable to `request_uri` value oth
 
 ## Installation ##
 
-PinbaBundle requires Symfony 2.1 or higher.
+PinbaBundle requires PHP 8.3 or higher and supports Symfony 6.x and 7.x.
+
+Run the integration tests with `composer test` after installing the development dependencies.
 
 Require the bundle in your `composer.json` file:
 

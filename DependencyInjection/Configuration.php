@@ -15,16 +15,10 @@ class Configuration implements ConfigurationInterface
     /**
      * {@inheritDoc}
      */
-    public function getConfigTreeBuilder()
+    public function getConfigTreeBuilder(): TreeBuilder
     {
-
-        if (method_exists(TreeBuilder::class, 'root')) {
-            $treeBuilder = new TreeBuilder();
-            $rootNode = $treeBuilder->root('intaro_pinba');
-        } else {
-            $treeBuilder = new TreeBuilder('intaro_pinba');
-            $rootNode = $treeBuilder->getRootNode();
-        }
+        $treeBuilder = new TreeBuilder('intaro_pinba');
+        $rootNode = $treeBuilder->getRootNode();
 
         $rootNode
             ->children()
